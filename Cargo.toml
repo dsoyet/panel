@@ -1,0 +1,33 @@
+[package]
+name = "panel"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "panel"
+path = "main.rs"
+
+[[bin]]
+name = "panel-control"
+path = "control.rs"
+
+[dependencies]
+anyhow = "1"
+eframe = { version = "=0.38.1", default-features = false, features = ["wayland", "wgpu_no_default_features"] }
+egui-wgpu = { version = "=0.38.1", default-features = false }
+libc = "0.2"
+pollster = "1"
+raw-window-handle = "0.6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wayland-client = { version = "0.31", features = ["system"] }
+wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+wayland-protocols-wlr = { version = "0.3", features = ["client"] }
+wgpu = { version = "=30.0.2", default-features = false, features = ["std", "vulkan", "wgsl"] }
+
+[patch.crates-io]
+wgpu-hal = { path = "../hal" }
+
+[profile.release]
+opt-level = 1
+strip = "symbols"
