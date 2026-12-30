@@ -7,10 +7,6 @@ edition = "2024"
 name = "panel"
 path = "main.rs"
 
-[[bin]]
-name = "panel-control"
-path = "control.rs"
-
 [dependencies]
 anyhow = "1"
 eframe = { version = "=0.38.1", default-features = false, features = ["wayland", "wgpu_no_default_features"] }

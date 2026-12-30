@@ -130,7 +130,7 @@ impl Dispatch<wl_pointer::WlPointer, ()> for Bar {
                     focus(space.idx)
                 } else {
                     niri_stream(
-                        &json!({"Action":{"Spawn":{"command":["/usr/bin/panel","settings"]}}}),
+                        &json!({"Action":{"Spawn":{"command":["panel","settings"]}}}),
                     )
                     .map(|_| ())
                 };
